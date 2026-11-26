@@ -5,7 +5,7 @@
 const API_URL =
   location.hostname === 'localhost' || location.hostname === '127.0.0.1'
     ? 'http://localhost:8001'
-    : 'https://api.68-183-102-39.sslip.io:8001';
+    : 'https://api.68-183-168-8.sslip.io';
 
 // Where /admin keeps the sign-in token for main.js to pick up.
 const TOKEN_KEY = 'portfolio-admin-token';
