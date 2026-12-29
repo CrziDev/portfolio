@@ -1,0 +1,272 @@
+{
+  "profile": {
+    "name": "John Michael Bughao",
+    "greeting": "Hi, I'm John Michael",
+    "handle": "CrziDev",
+    "initials": "jm",
+    "photo": "/uploads/profile-photo.jpg",
+    "tagline": "Full Stack Developer with 3+ years of experience and a strong focus on backend development.",
+    "status": "Open to remote work",
+    "location": "Davao City, Philippines",
+    "phone": "+63 948 565 6248",
+    "email": "jmichaelbughao@gmail.com",
+    "github": "CrziDev",
+    "linkedin": "jmichael-bughao"
+  },
+  "skills": [
+    {
+      "id": 1,
+      "label": "Languages",
+      "items": [
+        "PHP",
+        "Go",
+        "Python",
+        "JavaScript",
+        "SQL"
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Backend & frameworks",
+      "items": [
+        "Laravel",
+        "Filament",
+        "Livewire",
+        "Queues & Jobs",
+        "REST API",
+        "React",
+        "Tailwind CSS",
+        "Alpine.js"
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Databases",
+      "items": [
+        "MySQL",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": 4,
+      "label": "DevOps & tools",
+      "items": [
+        "Git",
+        "GitHub Actions",
+        "CI/CD",
+        "Pest",
+        "Docker",
+        "Laravel Forge",
+        "DigitalOcean",
+        "Nginx",
+        "Linux"
+      ]
+    },
+    {
+      "id": 5,
+      "label": "ML / Edge",
+      "items": [
+        "YOLO",
+        "SSD",
+        "Roboflow",
+        "Jetson Nano"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "name": "Marrea Apps",
+      "type": "Work",
+      "language": "Laravel",
+      "description": "ERP system built for one of the largest real estate and construction companies in Bayugan City.",
+      "details": "Marrea Apps turns the company's manual, paper and spreadsheet processes into a single custom system. It covers accounting (payment requests, billing, collections), sales and accounts, unit management, inventory, purchasing and HR, and supports construction and equipment operations. Dashboards and reports give each department a live view of its own numbers.\n\nI lead a small team of developers and have worked across every module, from sales and units to inventory, accounting and HR. I oversee the whole development process: architecture, code review, server management and deployment.",
+      "stack": [
+        "Laravel",
+        "Livewire",
+        "React",
+        "Alpine.js",
+        "Filament",
+        "MySQL",
+        "Forge / DO",
+        "GitHub Actions"
+      ],
+      "image": "/uploads/realestate-erp-cover-4b6e7bed.webp",
+      "gallery": [
+        "/uploads/realestate-erp-01-welcome-535abcf3.webp",
+        "/uploads/realestate-erp-02-site-map-f4607871.webp",
+        "/uploads/realestate-erp-03-account-receivables-7daa2586.webp",
+        "/uploads/realestate-erp-04-purchase-orders-5cfcad47.webp",
+        "/uploads/realestate-erp-05-dashboard-3990ccd7.webp",
+        "/uploads/realestate-erp-06-general-ledger-eb836c9a.webp",
+        "/uploads/realestate-erp-07-accounts-payables-b4f10ab4.webp",
+        "/uploads/realestate-erp-08-inventory-insights-88b3c085.webp",
+        "/uploads/realestate-erp-09-hr-kpi-dashboard-6d4794bd.webp",
+        "/uploads/realestate-erp-10-equipment-insights-9cbeb0d6.webp",
+        "/uploads/realestate-erp-11-org-chart-79114e46.webp"
+      ],
+      "url": null,
+      "stars": 0
+    },
+    {
+      "id": 2,
+      "name": "Playmevo",
+      "type": "Freelance",
+      "language": "Go",
+      "description": "Working prototype of a gaming platform built for a foreign client, with fully custom games.",
+      "details": "Playmevo is a gaming platform where players can play, deposit and cash out currency. It has a game lobby, fully implemented custom games such as Plinko with switchable themes, a player wallet, and an admin panel for managing players, balances and games.\n\nSecurity was a core requirement. Everything runs through one central wallet, and every bet, win and refund is an idempotent transaction, so a retried game provider callback never credits a balance twice. Balance changes are atomic database transactions, game outcomes are decided on the server rather than the client, and every request is authenticated and validated before it touches the wallet.\n\nThis project uses mock data and no actual money is involved.",
+      "stack": [
+        "Go",
+        "PostgreSQL",
+        "React"
+      ],
+      "image": "/uploads/igaming-platform-cover-32f8ddb1.webp",
+      "gallery": [
+        "/uploads/igaming-platform-01-plinko-21b72c4c.webp",
+        "/uploads/igaming-platform-02-lobby-b9d76a6c.webp",
+        "/uploads/igaming-platform-03-admin-a0926e83.webp",
+        "/uploads/igaming-platform-04-plinko-billiards-709ade5f.webp",
+        "/uploads/igaming-platform-05-plinko-tropical-6936c4e2.webp",
+        "/uploads/igaming-platform-06-wallet-b7188862.webp",
+        "/uploads/igaming-platform-07-mobile-01bd6848.webp",
+        "/uploads/igaming-platform-08-mobile-games-9ba8c9d1.webp"
+      ],
+      "url": null,
+      "stars": 0
+    },
+    {
+      "id": 3,
+      "name": "POS and Inventory System",
+      "type": "Personal",
+      "language": "Laravel",
+      "description": "POS and inventory system I built for a local business in Panabo City.",
+      "details": "I built this for a local business in Panabo City that has more than one branch. Cashiers use it to ring up sales, print receipts, and handle returns and replacements.\n\nThe back office tracks stock per branch, orders from suppliers, and moves stock between branches. Every stock change is logged. The owner can see sales by branch and print sales, inventory and financial reports.",
+      "stack": [
+        "Laravel",
+        "Filament",
+        "Alpine.js",
+        "Livewire",
+        "Blade"
+      ],
+      "image": "/uploads/pos-cover-0c9f56e9.webp",
+      "gallery": [
+        "/uploads/pos-01-pos-panel-2d00e14f.webp",
+        "/uploads/pos-02-dashboard-top-547491ad.webp",
+        "/uploads/pos-03-supplies-68b91387.webp",
+        "/uploads/pos-04-sales-14fd55e0.webp",
+        "/uploads/pos-05-purchase-orders-5449dbd4.webp",
+        "/uploads/pos-06-employees-da75b338.webp",
+        "/uploads/pos-07-sales-reports-2886ca6d.webp",
+        "/uploads/pos-08-stocks-26638cf3.webp",
+        "/uploads/pos-09-stock-transfers-6142d81b.webp",
+        "/uploads/pos-10-inventory-ledgers-24e89575.webp",
+        "/uploads/pos-11-receipt-e80bc1cf.webp"
+      ],
+      "url": "https://github.com/CrziDev/POS",
+      "stars": 0
+    },
+    {
+      "id": 4,
+      "name": "Stash",
+      "type": "Personal",
+      "language": "JavaScript",
+      "description": "Firefox add-on that saves my links, text and files so I don't have to hunt for them.",
+      "details": "- Store links, text, files\n- Auto fill forms",
+      "stack": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "WebExtensions"
+      ],
+      "image": "/uploads/stash-cover-c4a7ca01.webp",
+      "gallery": [
+        "/uploads/stash-01-overview-00470ce8.webp"
+      ],
+      "url": "https://github.com/CrziDev/stash",
+      "stars": 0
+    },
+    {
+      "id": 5,
+      "name": "Frame kit",
+      "type": "Personal",
+      "language": "JavaScript",
+      "description": "A small CLI that turns plain screenshots into polished images in a browser window.",
+      "details": "- Convert plain screenshots into polished, browser-style images\n- Skill support to automatically produce images for a whole project",
+      "stack": [
+        "Node.js",
+        "CLI",
+        "Claude Code Skill"
+      ],
+      "image": "/uploads/frame-kit-cover-f8bb9847.webp",
+      "gallery": [
+        "/uploads/frame-kit-01-before-after-edb9de0f.webp",
+        "/uploads/frame-kit-02-dashboard-072c26d9.webp",
+        "/uploads/frame-kit-03-orders-662ab28c.webp",
+        "/uploads/frame-kit-04-paper-style-635307e6.webp",
+        "/uploads/frame-kit-05-landing-b1eac83c.webp",
+        "/uploads/frame-kit-06-receipt-4e42d429.webp"
+      ],
+      "url": null,
+      "stars": 0
+    }
+  ],
+  "experience": [
+    {
+      "id": 1,
+      "org": "DevBeansPh",
+      "meta": "Remote",
+      "roles": [
+        {
+          "title": "Lead Developer",
+          "period": "Aug 2025 – Present"
+        },
+        {
+          "title": "Junior Developer",
+          "period": "Aug 2024 – Jul 2025"
+        }
+      ],
+      "highlights": [
+        "Lead 3 developers on a 34-module ERP for a real estate company, replacing spreadsheets for 50+ users across 11 departments.",
+        "Own accounting (payment requests, billing, collections), sales, accounts, units, inventory and purchasing modules.",
+        "Designed role-based access control with 45 roles and granular permissions in every module.",
+        "Set up CI/CD: GitHub Actions runs Pest tests on every PR and Laravel Forge deploys on merge, enabling weekly releases.",
+        "Provision and maintain production servers on DigitalOcean via Forge, including Nginx and MySQL."
+      ]
+    },
+    {
+      "id": 2,
+      "org": "Self-employed",
+      "meta": "Part-time",
+      "roles": [
+        {
+          "title": "Freelance Full Stack Developer",
+          "period": "Jan 2023 – Jul 2025"
+        }
+      ],
+      "highlights": [
+        "Built an iGaming prototype: Go and PostgreSQL backend, React front end, idempotent wallet and third-party game provider integration.",
+        "Sole developer of AI-MedisinA, a Flask and JavaScript medical chatbot using Gemini with guardrails and a Roboflow image-authenticity model."
+      ]
+    },
+    {
+      "id": 3,
+      "org": "Davao del Norte State College",
+      "meta": null,
+      "roles": [
+        {
+          "title": "Backend Developer Intern",
+          "period": "Feb 2024 – Jul 2024"
+        }
+      ],
+      "highlights": [
+        "Developed a PHP and MySQL request management system with notifications, event tracking and admin reports.",
+        "Built a custom MVC framework in native PHP and designed the MySQL schema; deployed to the college server."
+      ]
+    }
+  ],
+  "education": {
+    "degree": "BS Information Technology",
+    "school": "Davao del Norte State College",
+    "year": "2024"
+  }
+}

@@ -61,8 +61,8 @@
       } catch {}
       document.querySelectorAll('[data-path]').forEach((el) => (el.textContent = path));
 
-      // The markup's initials and handle stay if the API can't be reached.
-      fetch(`${API_URL}/api/portfolio`)
+      // The markup's initials and handle stay if the data source can't be reached.
+      fetch(STATIC_MODE ? DATA_URL : `${API_URL}/api/portfolio`)
         .then((response) => response.json())
         .then(({ profile }) => {
           document.getElementById('initials').textContent = profile.initials;

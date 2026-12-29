@@ -83,15 +83,20 @@
         savedToken = localStorage.getItem(TOKEN_KEY);
       } catch {}
 
-      // Already signed in: straight to the portfolio, in edit mode.
-      if (savedToken) {
+      if (STATIC_MODE) {
+        input.disabled = true;
+        button.disabled = true;
+        errorLine.className = 'mt-4 rounded-md border border-line bg-surface px-4 py-3 text-sm text-fg-muted';
+        showError('Editing is temporarily disabled while the portfolio runs in static mode (no backend).');
+      } else if (savedToken) {
+        // Already signed in: straight to the portfolio, in edit mode.
         fetch(`${API_URL}/api/session`, { headers: { Authorization: `Bearer ${savedToken}` } })
           .then((response) => response.json())
           .then(({ admin }) => admin && location.replace('/'))
           .catch(() => {});
       }
 
-      fetch(`${API_URL}/api/portfolio`)
+      fetch(STATIC_MODE ? DATA_URL : `${API_URL}/api/portfolio`)
         .then((response) => response.json())
         .then(({ profile }) => {
           document.getElementById('initials').textContent = profile.initials;
@@ -101,6 +106,7 @@
 
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
+        if (STATIC_MODE) return;
         button.disabled = true;
         showError('');
 

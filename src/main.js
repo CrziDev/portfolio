@@ -75,8 +75,8 @@
     return `<li class="flex items-center gap-2">${icon(paths, 'size-4 shrink-0 text-fg-muted')}${content}</li>`;
   }
 
-  // Uploaded images are stored as /uploads/… paths on the API.
-  const assetUrl = (src) => (src?.startsWith('/uploads/') ? API_URL + src : src);
+  // Uploaded images live on the API unless running in static mode, where they are served from /uploads/.
+  const assetUrl = (src) => (!STATIC_MODE && src?.startsWith('/uploads/') ? API_URL + src : src);
 
   // The image when one is configured, otherwise a dashed placeholder of the same shape.
   function imageSlot(src, label, className) {
@@ -289,10 +289,14 @@
       <article data-preview="${project.id}" class="flex cursor-pointer flex-col rounded-md border border-line p-3 transition-colors hover:border-line-strong">
         <div class="relative">
           ${imageSlot(project.image, `${project.name} screenshot`, 'aspect-[3/2] w-full rounded-md')}
-          <button type="button" data-star="${project.id}" aria-pressed="${starState.starred.has(project.id)}"
-            class="absolute top-2 right-2 flex h-7 cursor-pointer items-center gap-1 rounded-md border border-line bg-canvas/90 px-2 text-xs text-fg-muted shadow-sm backdrop-blur-sm transition-colors hover:bg-surface-hover hover:text-fg">
-            ${starContent(project)}
-          </button>
+          ${
+            STATIC_MODE
+              ? ''
+              : `<button type="button" data-star="${project.id}" aria-pressed="${starState.starred.has(project.id)}"
+                  class="absolute top-2 right-2 flex h-7 cursor-pointer items-center gap-1 rounded-md border border-line bg-canvas/90 px-2 text-xs text-fg-muted shadow-sm backdrop-blur-sm transition-colors hover:bg-surface-hover hover:text-fg">
+                  ${starContent(project)}
+                </button>`
+          }
         </div>
         <div class="mt-3 flex items-center gap-2">
           ${icon(ICONS.book, 'size-4 shrink-0 text-fg-muted')}
@@ -325,11 +329,16 @@
   const starsInFlight = new Set();
 
   function loadStars() {
+    if (STATIC_MODE) return { visitor: '', starred: new Set() };
     try {
       const saved = JSON.parse(localStorage.getItem(STARS_KEY));
       if (saved?.visitor) return { visitor: saved.visitor, starred: new Set(saved.starred) };
     } catch {}
-    return { visitor: crypto.randomUUID(), starred: new Set() };
+    const visitor =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    return { visitor, starred: new Set() };
   }
 
   function saveStars() {
@@ -350,7 +359,7 @@
   // Shows the change right away, then undoes it if the API refuses.
   async function toggleStar(id) {
     const project = projects.find((p) => p.id === id);
-    if (!project || starsInFlight.has(id)) return;
+    if (STATIC_MODE || !project || starsInFlight.has(id)) return;
     const starred = !starState.starred.has(id);
 
     const show = (on, count) => {
@@ -497,6 +506,15 @@
     const sendButton = $('#comment-send');
     const HINT = 'Ctrl+Enter to send';
 
+    if (STATIC_MODE) {
+      const aside = dialog.querySelector('aside');
+      const closeButton = aside.querySelector('[data-close]');
+      aside.hidden = true;
+      dialog.classList.remove('md:open:grid-cols-[minmax(0,1fr)_340px]', 'md:w-[min(72rem,calc(100vw-2rem))]');
+      dialog.classList.add('md:open:grid-cols-1', 'md:w-[min(56rem,calc(100vw-2rem))]');
+      dialog.append(closeButton);
+    }
+
     let project;
     let images = [];
     let current = 0;
@@ -586,10 +604,14 @@
           ${project.type ? `<span class="shrink-0 rounded-full border border-line px-2 text-xs leading-[18px] text-fg-muted">${escapeHtml(project.type)}</span>` : ''}
           ${editButton('project', project.id, `Edit ${project.name}`, 'size-7')}
           <div class="ml-auto flex flex-wrap gap-2">
-            <button type="button" data-star="${project.id}" data-star-label aria-pressed="${starState.starred.has(project.id)}"
-              class="${button} cursor-pointer transition-colors hover:bg-surface-hover">
-              ${starContent(project, true)}
-            </button>
+            ${
+              STATIC_MODE
+                ? ''
+                : `<button type="button" data-star="${project.id}" data-star-label aria-pressed="${starState.starred.has(project.id)}"
+                    class="${button} cursor-pointer transition-colors hover:bg-surface-hover">
+                    ${starContent(project, true)}
+                  </button>`
+            }
             ${repo}
           </div>
         </div>
@@ -671,7 +693,7 @@
       bodyInput.value = '';
       setStatus(HINT);
       syncSend();
-      loadComments();
+      if (!STATIC_MODE) loadComments();
       if (!dialog.open) dialog.showModal();
       // Focus the dialog itself, so the arrow keys work and nothing shows a focus ring yet.
       dialog.focus();
@@ -1118,6 +1140,12 @@
   }
 
   async function load() {
+    if (STATIC_MODE) {
+      const response = await fetch(DATA_URL);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      ({ profile, skills, projects, experience, education } = await response.json());
+      return;
+    }
     ({ profile, skills, projects, experience, education } = await api('/api/portfolio'));
   }
 
@@ -1531,14 +1559,17 @@
 
   let session;
   try {
-    [, session] = await Promise.all([load(), token ? api('/api/session').catch(() => null) : null]);
+    [, session] = await Promise.all([
+      load(),
+      !STATIC_MODE && token ? api('/api/session').catch(() => null) : null,
+    ]);
   } catch {
     renderLoadError();
     return;
   }
   // A token the API no longer accepts (expired, or signed out elsewhere) just means no edit mode.
-  admin = Boolean(session?.admin);
-  if (session?.admin === false) forgetToken();
+  admin = !STATIC_MODE && Boolean(session?.admin);
+  if (!STATIC_MODE && session?.admin === false) forgetToken();
 
   const preview = initPreview();
   const projectView = initProjects(preview.open);
